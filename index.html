@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Café du Rail — Thiès, Sénégal | Une escale, mille saveurs.</title>
+    <meta
+      name="description"
+      content="Le Café du Rail à Thiès (Rue Yacine Boubou, quartier Escale Sud, Sénégal). Restaurant, café, salon de thé et concept store inspiré du patrimoine ferroviaire. Demandez votre réservation via WhatsApp."
+    />
+    <meta name="theme-color" content="#13292D" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:locale" content="fr_SN" />
+    <meta property="og:title" content="Le Café du Rail — Thiès, Sénégal" />
+    <meta
+      property="og:description"
+      content="Une escale, mille saveurs. Restaurant, salon de thé et concept store au cœur du quartier Escale Sud à Thiès."
+    />
+    <meta property="og:image" content="/assets/photos/facade-architectural.webp" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon-180.png" />
+
+    <!-- Données structurées Schema.org (champs confirmables sans horaires ni tarifs inventés) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Le Café du Rail",
+        "description": "Restaurant, café, salon de thé et concept store à Thiès, Sénégal.",
+        "telephone": "+221773505050",
+        "email": "cafedurail@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rue Yacine Boubou, en face de la Clinique La Conception, Escale Sud",
+          "addressLocality": "Thiès",
+          "addressCountry": "SN"
+        },
+        "servesCuisine": ["Sénégalaise", "Café & Salon de thé", "Brasserie"],
+        "priceRange": "FCFA"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
