@@ -1,3 +1,5 @@
+import { publicAsset } from '../utils/assets';
+
 interface BrandLogoProps {
   variant?: 'medallion' | 'light-surface' | 'hero-seal';
   size?: 'sm' | 'md' | 'lg';
@@ -18,7 +20,7 @@ export function BrandLogo({
   return (
     <span className={`brand-logo brand-logo--${variant} brand-logo--${size} ${className}`}>
       <img
-        src="/assets/brand/logo-reference.png"
+        src={publicAsset('assets/brand/logo-reference.png')}
         alt="Logo officiel Le Café du Rail — Thiès"
         width={225}
         height={225}

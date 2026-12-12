@@ -2,6 +2,7 @@ import { BookOpen, Clock3 } from 'lucide-react';
 import { CAFE_DU_RAIL_STORY_SLOT, THIES_RAILWAY_MILESTONES } from '../data/history';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useI18n } from '../i18n';
+import { publicAsset } from '../utils/assets';
 import { PlatformBadge } from './RailArtifacts';
 
 export function HistoireSection() {
@@ -21,7 +22,7 @@ export function HistoireSection() {
 
           <figure className="archive-card">
             <img
-              src="/assets/history/thies-gare-aof-fortier.webp"
+              src={publicAsset('assets/history/thies-gare-aof-fortier.webp')}
               alt="Carte postale ancienne de la gare ferroviaire de Thiès par François-Edmond Fortier"
               width={960}
               height={613}

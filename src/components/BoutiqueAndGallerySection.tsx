@@ -4,6 +4,7 @@ import { BOUTIQUE_PILLARS, BOUTIQUE_PRODUCTS } from '../data/boutique';
 import { buildWhatsAppUrl } from '../data/business';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useI18n } from '../i18n';
+import { publicAsset } from '../utils/assets';
 import { PlatformBadge, RailDivider, ScenicRailWindow } from './RailArtifacts';
 
 interface GalleryItem {
@@ -19,7 +20,7 @@ interface GalleryItem {
 const VERIFIED_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'enseigne-bois',
-    src: '/assets/photos/facade-enseigne-bois.webp',
+    src: publicAsset('assets/photos/facade-enseigne-bois.webp'),
     alt: 'Enseigne en lattes de bois Café du Rail Restaurant en lettres turquoise',
     title: 'L’enseigne sur claustra bois',
     caption: 'Lettrage manuscrit en relief et double rail peint sur lattes de bois doré.',
@@ -28,7 +29,7 @@ const VERIFIED_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'ferronnerie-cactus',
-    src: '/assets/photos/facade-ferronnerie-cactus.webp',
+    src: publicAsset('assets/photos/facade-ferronnerie-cactus.webp'),
     alt: 'Mur bleu pétrole, ferronnerie sombre, carrelage charbon et cactus en pot',
     title: 'Bleu pétrole, ferronnerie & cactus',
     caption: 'Verrières industrielles à petits carreaux, soubassement charbon et plantes en pots.',
@@ -37,7 +38,7 @@ const VERIFIED_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'terrasse-ombre',
-    src: '/assets/photos/facade-terrasse-ombre.webp',
+    src: publicAsset('assets/photos/facade-terrasse-ombre.webp'),
     alt: 'Seuil d’entrée ombragé, plante en pot et marches carrelées du Café du Rail',
     title: 'Le seuil ombragé du parvis',
     caption: 'Ombre portée des arbres sur le parvis et accès vers l’intérieur du restaurant.',
@@ -93,7 +94,7 @@ export function BoutiqueAndGallerySection() {
               <div className="boutique-editorial-split">
                 <figure className="timber-frame">
                   <img
-                    src="/assets/photos/facade-concept-store.webp"
+                    src={publicAsset('assets/photos/facade-concept-store.webp')}
                     alt="Bardage bois et store du concept store sur la façade du Café du Rail"
                     width={360}
                     height={375}

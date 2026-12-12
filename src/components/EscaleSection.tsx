@@ -1,5 +1,6 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useI18n } from '../i18n';
+import { publicAsset } from '../utils/assets';
 import { PlatformBadge, RailDivider, ScenicRailWindow } from './RailArtifacts';
 
 const MATERIAL_SWATCHES = [
@@ -39,7 +40,7 @@ export function EscaleSection() {
             <figure className="escale-hero-photo">
               <div className="escale-hero-photo__frame">
                 <img
-                  src="/assets/photos/facade-architectural.webp"
+                  src={publicAsset('assets/photos/facade-architectural.webp')}
                   alt="Façade architecturale réelle du Café du Rail rue Yacine Boubou à Thiès"
                   width={859}
                   height={590}
