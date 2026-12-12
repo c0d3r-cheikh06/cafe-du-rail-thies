@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Camera, ChevronLeft, ChevronRight, Expand, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { BOUTIQUE_PILLARS, BOUTIQUE_PRODUCTS } from '../data/boutique';
 import { buildWhatsAppUrl } from '../data/business';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useI18n } from '../i18n';
-import { PlatformBadge, RailDivider } from './RailArtifacts';
+import { PlatformBadge, RailDivider, ScenicRailWindow } from './RailArtifacts';
 
 interface GalleryItem {
   id: string;
@@ -17,39 +18,30 @@ interface GalleryItem {
 
 const VERIFIED_GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'facade-main',
-    src: '/assets/photos/facade-architectural.webp',
-    alt: 'Façade réelle du Café du Rail à Thiès avec mur bleu pétrole, bois et plantes',
-    title: 'Façade Rue Yacine Boubou',
-    caption: 'Cadrage architectural réel : enseigne en lattes bois, murs bleu pétrole et parvis ombragé.',
-    credit: 'Référence fournie (capture Google Maps cadrée — prise de vue HD prévue).',
+    id: 'enseigne-bois',
+    src: '/assets/photos/facade-enseigne-bois.webp',
+    alt: 'Enseigne en lattes de bois Café du Rail Restaurant en lettres turquoise',
+    title: 'L’enseigne sur claustra bois',
+    caption: 'Lettrage manuscrit en relief et double rail peint sur lattes de bois doré.',
+    credit: 'Référence fournie (détail façade réelle du Café du Rail à Thiès).',
     layout: 'wide',
   },
   {
-    id: 'concept-store',
-    src: '/assets/photos/facade-concept-store.webp',
-    alt: 'Mur bois du concept store et fenêtre à grille métallique noire au Café du Rail',
-    title: 'L’espace Concept Store & Verrière',
-    caption: 'Bardage bois horizontal, store rayé et ferronnerie sombre caractéristiques de la devanture.',
-    credit: 'Référence fournie (détail façade réelle du Café du Rail).',
+    id: 'ferronnerie-cactus',
+    src: '/assets/photos/facade-ferronnerie-cactus.webp',
+    alt: 'Mur bleu pétrole, ferronnerie sombre, carrelage charbon et cactus en pot',
+    title: 'Bleu pétrole, ferronnerie & cactus',
+    caption: 'Verrières industrielles à petits carreaux, soubassement charbon et plantes en pots.',
+    credit: 'Référence fournie (détail façade réelle du Café du Rail à Thiès).',
     layout: 'tall',
   },
   {
-    id: 'enseigne-bois',
-    src: '/assets/photos/facade-enseigne-bois.webp',
-    alt: 'Enseigne en bois Café du Rail Restaurant en lettres turquoise et rails vert et bleu',
-    title: 'L’enseigne sur claustra bois',
-    caption: 'Détail du lettrage manuscrit en relief et des deux courbes ferroviaires de l’enseigne.',
-    credit: 'Référence fournie (détail façade réelle du Café du Rail).',
-    layout: 'square',
-  },
-  {
-    id: 'archive-thies',
-    src: '/assets/history/thies-gare-aof-fortier.webp',
-    alt: 'Photographie historique de la gare ferroviaire de Thiès par François-Edmond Fortier',
-    title: 'Archive patrimoine · Gare de Thiès',
-    caption: 'Document historique illustrant l’architecture ferroviaire qui inspire le nom du lieu.',
-    credit: 'François-Edmond Fortier (1862–1928) — Domaine Public (Wikimedia Commons).',
+    id: 'terrasse-ombre',
+    src: '/assets/photos/facade-terrasse-ombre.webp',
+    alt: 'Seuil d’entrée ombragé, plante en pot et marches carrelées du Café du Rail',
+    title: 'Le seuil ombragé du parvis',
+    caption: 'Ombre portée des arbres sur le parvis et accès vers l’intérieur du restaurant.',
+    credit: 'Référence fournie (détail façade réelle du Café du Rail à Thiès).',
     layout: 'square',
   },
 ];
@@ -57,6 +49,8 @@ const VERIFIED_GALLERY_ITEMS: GalleryItem[] = [
 export function BoutiqueAndGallerySection() {
   const { t } = useI18n();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const { ref: boutiqueRef, revealed: boutiqueRevealed } = useScrollReveal(0.1);
+  const { ref: galerieRef, revealed: galerieRevealed } = useScrollReveal(0.1);
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
   const prevPhoto = useCallback(() => {
@@ -84,23 +78,39 @@ export function BoutiqueAndGallerySection() {
 
   return (
     <>
-      {/* SECTION E — LA BOUTIQUE LOCALE */}
-      <section id="boutique" className="section section--timber boutique-section">
-        <div className="container">
-          <div className="boutique-grid">
-            <div className="boutique-copy">
+      {/* SECTION E — CONCEPT STORE (Bois & laiton à gauche, train doré à droite) */}
+      <section id="boutique" className="corridor-section corridor-section--left-sheet">
+        <div className="corridor-grid">
+          <div
+            ref={boutiqueRef}
+            className={`corridor-sheet corridor-sheet--timber reveal-block ${boutiqueRevealed ? 'is-revealed' : ''}`}
+          >
+            <div className="corridor-sheet__inner">
               <PlatformBadge label={t.boutique.platformTag} tone="dark" />
               <h2 className="section-title section-title--light">{t.boutique.title}</h2>
               <p className="section-lead section-lead--light">{t.boutique.lead}</p>
 
-              <div className="boutique-pillars">
-                {BOUTIQUE_PILLARS.map((pillar) => (
-                  <article key={pillar.code} className="boutique-pillar">
-                    <span className="mono-tag">{pillar.code}</span>
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.detail}</p>
-                  </article>
-                ))}
+              <div className="boutique-editorial-split">
+                <figure className="timber-frame">
+                  <img
+                    src="/assets/photos/facade-concept-store.webp"
+                    alt="Bardage bois et store du concept store sur la façade du Café du Rail"
+                    width={360}
+                    height={375}
+                    loading="lazy"
+                  />
+                  <figcaption>Bardage bois « concept store » et store rayé de l’établissement.</figcaption>
+                </figure>
+
+                <ol className="boutique-atelier-list">
+                  {BOUTIQUE_PILLARS.map((pillar) => (
+                    <li key={pillar.code} className="boutique-atelier-item">
+                      <span className="mono-tag">{pillar.code}</span>
+                      <h3>{pillar.title}</h3>
+                      <p>{pillar.detail}</p>
+                    </li>
+                  ))}
+                </ol>
               </div>
 
               {verifiedProducts.length > 0 ? (
@@ -130,99 +140,98 @@ export function BoutiqueAndGallerySection() {
                 <span>{t.boutique.askBoutiqueWhatsApp}</span>
               </a>
             </div>
+          </div>
 
-            <div className="boutique-visual">
-              <figure className="timber-frame">
-                <img
-                  src="/assets/photos/facade-concept-store.webp"
-                  alt="Espace concept store sur la façade en bois du Café du Rail"
-                  width={530}
-                  height={410}
-                  loading="lazy"
-                />
-                <figcaption>
-                  Façade « concept store » réelle — bois naturel, store rayé et ferronnerie.
-                </figcaption>
-              </figure>
+          <div className="corridor-lane">
+            <div className="corridor-lane__badge">
+              <span className="mono-tag">QUAI 05 · TRAVELLING ARRIÈRE 3/4</span>
+            </div>
+            <ScenicRailWindow
+              code="ATELIER & TERROIR"
+              caption="Perspective trois-quarts arrière sous lumière dorée de fin d’après-midi"
+              compact
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F — GALERIE AUTHENTIQUE + SECTION G L'EXPÉRIENCE + BAIE DIAGONALE */}
+      <section id="galerie" className="galerie-stage-wrapper">
+        <div className="section section--sand galerie-section">
+          <div
+            ref={galerieRef}
+            className={`container reveal-block ${galerieRevealed ? 'is-revealed' : ''}`}
+          >
+            <div className="section-header-split">
+              <div>
+                <PlatformBadge label={t.galerie.platformTag} tone="light" />
+                <h2 className="section-title">{t.galerie.title}</h2>
+              </div>
+              <p className="section-lead">{t.galerie.lead}</p>
+            </div>
+
+            <div className="galerie-mosaic">
+              {VERIFIED_GALLERY_ITEMS.map((item, index) => (
+                <figure key={item.id} className={`galerie-item galerie-item--${item.layout}`}>
+                  <button
+                    type="button"
+                    className="galerie-item__trigger"
+                    onClick={() => setLightboxIdx(index)}
+                    aria-label={`${t.galerie.openLightboxLabel} : ${item.title}`}
+                  >
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                    <span className="galerie-item__zoom" aria-hidden="true">
+                      <Expand size={16} />
+                    </span>
+                  </button>
+                  <figcaption className="galerie-item__meta">
+                    <strong>{item.title}</strong>
+                    <span>{item.caption}</span>
+                  </figcaption>
+                </figure>
+              ))}
+
+              <aside className="galerie-pending-card">
+                <Camera size={24} aria-hidden="true" />
+                <span className="mono-tag">REPORTAGE À VENIR</span>
+                <h3>{t.galerie.shootPendingTitle}</h3>
+                <p>{t.galerie.shootPendingBody}</p>
+              </aside>
+            </div>
+
+            <RailDivider tone="light" />
+
+            <div id="experience" className="experience-ribbon">
+              <div className="experience-ribbon__head">
+                <PlatformBadge label={t.experience.platformTag} tone="light" />
+                <h2 className="experience-ribbon__title">{t.experience.title}</h2>
+              </div>
+              <div className="experience-bands">
+                {t.experience.moments.map((m) => (
+                  <article key={m.code} className="experience-band">
+                    <span className="mono-tag">{m.code}</span>
+                    <h3>{m.title}</h3>
+                    <p>{m.description}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* SECTION F — GALERIE AUTHENTIQUE */}
-      <section id="galerie" className="section section--ivory galerie-section">
-        <div className="container">
-          <div className="section-header-split">
-            <div>
-              <PlatformBadge label={t.galerie.platformTag} tone="light" />
-              <h2 className="section-title">{t.galerie.title}</h2>
-            </div>
-            <p className="section-lead">{t.galerie.lead}</p>
-          </div>
-
-          <div className="galerie-mosaic">
-            {VERIFIED_GALLERY_ITEMS.map((item, index) => (
-              <figure
-                key={item.id}
-                className={`galerie-item galerie-item--${item.layout}`}
-              >
-                <button
-                  type="button"
-                  className="galerie-item__trigger"
-                  onClick={() => setLightboxIdx(index)}
-                  aria-label={`${t.galerie.openLightboxLabel} : ${item.title}`}
-                >
-                  <img src={item.src} alt={item.alt} loading="lazy" />
-                  <span className="galerie-item__zoom" aria-hidden="true">
-                    <Expand size={16} />
-                  </span>
-                </button>
-                <figcaption className="galerie-item__meta">
-                  <strong>{item.title}</strong>
-                  <span>{item.caption}</span>
-                </figcaption>
-              </figure>
-            ))}
-
-            <aside className="galerie-pending-card">
-              <Camera size={24} aria-hidden="true" />
-              <span className="mono-tag">REPORTAGE À VENIR</span>
-              <h3>{t.galerie.shootPendingTitle}</h3>
-              <p>{t.galerie.shootPendingBody}</p>
-            </aside>
-          </div>
-
-          <RailDivider tone="light" />
-        </div>
-      </section>
-
-      {/* SECTION G — L'EXPÉRIENCE */}
-      <section id="experience" className="section section--sand experience-section">
-        <div className="container">
-          <PlatformBadge label={t.experience.platformTag} tone="light" />
-          <h2 className="section-title">{t.experience.title}</h2>
-          <p className="section-lead">{t.experience.lead}</p>
-
-          <div className="experience-bands">
-            {t.experience.moments.map((m) => (
-              <article key={m.code} className="experience-band">
-                <span className="mono-tag">{m.code}</span>
-                <h3>{m.title}</h3>
-                <p>{m.description}</p>
-              </article>
-            ))}
+        {/* Baie panoramique ouverte sur le convoi au passage de la galerie */}
+        <div className="galerie-scenic-pass">
+          <div className="scenic-rail-window__hud">
+            <span className="mono-tag">QUAI 06 · VUE PANORAMIQUE LARGE</span>
+            <span className="scenic-rail-window__text">
+              Derniers kilomètres avant l’entrée en gare de destination
+            </span>
           </div>
         </div>
       </section>
 
-      {/* LIGHTBOX ACCESSIBLE */}
       {activePhoto && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.title}
-        >
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={activePhoto.title}>
           <button
             type="button"
             className="lightbox__backdrop"
@@ -248,18 +257,10 @@ export function BoutiqueAndGallerySection() {
                 <small>{activePhoto.credit}</small>
               </div>
               <div className="lightbox__nav">
-                <button
-                  type="button"
-                  onClick={prevPhoto}
-                  aria-label={t.galerie.prevPhotoLabel}
-                >
+                <button type="button" onClick={prevPhoto} aria-label={t.galerie.prevPhotoLabel}>
                   <ChevronLeft size={20} />
                 </button>
-                <button
-                  type="button"
-                  onClick={nextPhoto}
-                  aria-label={t.galerie.nextPhotoLabel}
-                >
+                <button type="button" onClick={nextPhoto} aria-label={t.galerie.nextPhotoLabel}>
                   <ChevronRight size={20} />
                 </button>
               </div>

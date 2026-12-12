@@ -66,14 +66,13 @@ Toutes les teintes proviennent directement de l'échantillonnage de `logo-cafe-d
 
 Le logo possédant déjà une **calligraphie manuscrite très expressive**, la typographie du site ne doit **jamais la concurrencer par une autre police cursive**.
 
-Association retenue :
-1. **Titres & grands récits (Serif éditoriale de caractère)** : **`Cormorant Garamond`** *(ou `Playfair Display` en repli / serif système `Georgia`)*
-   - Apporte l'allure gastronomique, le raffinement éditorial et la mémoire d'imprimerie de voyage.
-   - Graisses utiles uniquement : `500`, `600`, `700` + italique `500` pour les accroches poétiques (« *Une escale, mille saveurs.* »).
-2. **Corps de texte & navigation (Sans-serif contemporaine ultra-lisible)** : **`Plus Jakarta Sans`** *(repli système `'Segoe UI', system-ui, sans-serif`)*
-   - Évoque la propreté géométrique du lettrage « `concept store` » et « `RESTAURANT` » observés sur la façade réelle.
-   - Excellente lisibilité sur mobile dès `14px–16px`, chiffres tabulaires nets pour les futurs prix en FCFA.
-3. **Signalétique de quai & repères horaires/techniques (Monospace sobre)** : **`JetBrains Mono`** *(uniquement en petites capitales espacées `11px–12px` pour les numéros de quai `QUAI 01`, coordonnées GPS, jalons `1885 — 1923`)*
+Association retenue en V2 (après évaluation comparative consignée dans `ART_DIRECTION_V2.md`) :
+1. **Titres & grands récits (Serif éditoriale expressive)** : **`Fraunces`** *(repli serif `Georgia, serif`)*
+   - Remplace `Cormorant Garamond` (V1) par une courbe plus chaleureuse et organique en résonance avec les boiseries de l'établissement.
+   - Graisses locales latin uniquement : `500`, `600`, `700` + italique `600` pour les accroches poétiques (« *Une escale, mille saveurs.* »).
+2. **Corps de texte & navigation (Sans-serif contemporaine ouverte)** : **`Manrope`** *(repli système `'Segoe UI', system-ui, sans-serif`)*
+   - Remplace `Plus Jakarta Sans` (V1) pour une lisibilité accrue dès `14 px` sur smartphone et une excellente prise en charge des diacritiques français et chiffres tabulaires (futurs prix en FCFA).
+3. **Signalétique de quai & télémétrie de voyage (Monospace technique)** : **`IBM Plex Mono`** *(en petites capitales espacées pour les numéros de quai `QUAI 01`, bornes kilométriques `KM 70`, repères `0 % → TERMINUS`)*
    - Clin d'œil direct aux plaques de gare, billets poinçonnés et horlogerie ferroviaire, sans jamais envahir le texte courant.
 
 ---

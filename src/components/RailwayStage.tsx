@@ -3,21 +3,18 @@ import { useI18n } from '../i18n';
 
 interface RailwayStageProps {
   scrollProgress: number;
-  active: boolean;
   reducedMotion: boolean;
 }
 
 /**
- * Conteneur WebGL paresseux (lazy-loaded) pour la scène ferroviaire 3D.
- * Charge Three.js de façon différée pour ne pas bloquer l'affichage initial
- * et bascule proprement vers une composition vectorielle sobre si WebGL manque.
+ * Scène ferroviaire WebGL persistante V2 :
+ * reste active et synchronisée tout au long du parcours (0 % -> 100 % Terminus).
  */
-export function RailwayStage({ scrollProgress, active, reducedMotion }: RailwayStageProps) {
+export function RailwayStage({ scrollProgress, reducedMotion }: RailwayStageProps) {
   const { t } = useI18n();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controllerRef = useRef<{
     setScrollProgress: (p: number) => void;
-    setActive: (active: boolean) => void;
     dispose: () => void;
   } | null>(null);
 
@@ -28,7 +25,6 @@ export function RailwayStage({ scrollProgress, active, reducedMotion }: RailwayS
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Vérifier la disponibilité réelle du contexte WebGL avant d'importer Three.js
     let webglSupported = false;
     try {
       const probe = document.createElement('canvas');
@@ -62,12 +58,11 @@ export function RailwayStage({ scrollProgress, active, reducedMotion }: RailwayS
           },
         });
         ctrl.setScrollProgress(scrollProgress);
-        ctrl.setActive(active);
         controllerRef.current = ctrl;
       } catch {
         if (!cancelled) setFallbackMode(true);
       }
-    }, 60);
+    }, 40);
 
     return () => {
       cancelled = true;
@@ -75,17 +70,12 @@ export function RailwayStage({ scrollProgress, active, reducedMotion }: RailwayS
       controllerRef.current?.dispose();
       controllerRef.current = null;
     };
-    // Initialisation unique au montage (les mises à jour scroll/active passent ci-dessous)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reducedMotion]);
 
   useEffect(() => {
     controllerRef.current?.setScrollProgress(scrollProgress);
   }, [scrollProgress]);
-
-  useEffect(() => {
-    controllerRef.current?.setActive(active);
-  }, [active]);
 
   if (fallbackMode) {
     return (
@@ -97,10 +87,7 @@ export function RailwayStage({ scrollProgress, active, reducedMotion }: RailwayS
   }
 
   return (
-    <div
-      className={`railway-stage ${ready ? 'is-ready' : ''} ${!active ? 'is-receded' : ''}`}
-      aria-hidden="true"
-    >
+    <div className={`railway-stage ${ready ? 'is-ready' : ''}`} aria-hidden="true">
       <canvas ref={canvasRef} className="railway-canvas" />
       <div className="railway-scrim" />
     </div>

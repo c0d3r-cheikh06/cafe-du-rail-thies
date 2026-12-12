@@ -27,146 +27,133 @@ export function ContactAndFooter({ onReplayIntro }: ContactAndFooterProps) {
 
   return (
     <>
-      <section id="contact" className="section section--night contact-section">
-        <div className="container">
-          <div className="contact-layout">
-            <div className="contact-info">
-              <PlatformBadge label={t.contact.platformTag} tone="dark" />
-              <h2 className="section-title section-title--light">{t.contact.title}</h2>
-              <p className="section-lead section-lead--light">{t.contact.lead}</p>
-
-              <dl className="contact-list">
-                <div className="contact-list__item">
-                  <dt>
-                    <MapPin size={16} aria-hidden="true" />
-                    <span>{t.contact.addressLabel}</span>
-                  </dt>
-                  <dd>
-                    <strong>{BUSINESS_CONFIG.address.street.value}</strong>
-                    <span>
-                      {BUSINESS_CONFIG.address.landmark.value} · Quartier{' '}
-                      {BUSINESS_CONFIG.address.neighborhood.value}, {BUSINESS_CONFIG.address.city},{' '}
-                      {BUSINESS_CONFIG.address.country}
-                    </span>
-                  </dd>
-                </div>
-
-                <div className="contact-list__item">
-                  <dt>
-                    <Phone size={16} aria-hidden="true" />
-                    <span>{t.contact.phoneLabel}</span>
-                  </dt>
-                  <dd>
-                    <a href={`tel:${BUSINESS_CONFIG.contact.phoneE164.value}`} className="contact-link-strong">
-                      {BUSINESS_CONFIG.contact.phoneDisplay.value}
-                    </a>
-                    <small>{t.contact.unverifiedNote}</small>
-                  </dd>
-                </div>
-
-                <div className="contact-list__item">
-                  <dt>
-                    <Mail size={16} aria-hidden="true" />
-                    <span>{t.contact.emailLabel}</span>
-                  </dt>
-                  <dd>
-                    <a href={`mailto:${BUSINESS_CONFIG.contact.email.value}`}>
-                      {BUSINESS_CONFIG.contact.email.value}
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="contact-list__item">
-                  <dt>
-                    <Clock size={16} aria-hidden="true" />
-                    <span>{t.contact.hoursLabel}</span>
-                  </dt>
-                  <dd>
-                    <span className="contact-hours-pending">{t.contact.hoursPendingValue}</span>
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="contact-actions">
-                <a href={`tel:${BUSINESS_CONFIG.contact.phoneE164.value}`} className="btn btn--signal">
-                  <Phone size={17} aria-hidden="true" />
-                  <span>{t.contact.callNow}</span>
-                </a>
-                <a
-                  href={waQuick}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--petrol"
-                >
-                  <MessageCircle size={17} aria-hidden="true" />
-                  <span>{t.contact.writeWhatsApp}</span>
-                </a>
+      {/* SECTION I — TERMINUS MÉMORABLE : locomotive arrêtée devant la gare 3D « Le Café du Rail » */}
+      <section id="contact" className="terminus-section">
+        <div className="terminus-grid">
+          {/* Panneau d'arrivée solide à gauche (48%) */}
+          <div className="terminus-panel">
+            <div className="terminus-panel__brand">
+              <BrandLogo variant="hero-seal" size="md" />
+              <div>
+                <PlatformBadge label={t.contact.platformTag} tone="dark" />
+                <span className="terminus-panel__arrived">ARRIVÉE AU TERMINUS · THIÈS</span>
               </div>
             </div>
 
-            <div className="contact-map-panel">
-              <div className="station-locator-card">
-                <div className="station-locator-card__top">
-                  <span className="mono-tag">REPÈRE ESCALE SUD · THIÈS</span>
-                  <span className="mono-tag">
-                    {BUSINESS_CONFIG.address.coordinates.value.lat.toFixed(5)}° N ·{' '}
-                    {Math.abs(BUSINESS_CONFIG.address.coordinates.value.lng).toFixed(5)}° W
+            <h2 className="section-title section-title--light">{t.contact.title}</h2>
+            <p className="section-lead section-lead--light">{t.contact.lead}</p>
+
+            <dl className="contact-list">
+              <div className="contact-list__item">
+                <dt>
+                  <MapPin size={16} aria-hidden="true" />
+                  <span>{t.contact.addressLabel}</span>
+                </dt>
+                <dd>
+                  <strong>{BUSINESS_CONFIG.address.street.value}</strong>
+                  <span>
+                    {BUSINESS_CONFIG.address.landmark.value} · Quartier{' '}
+                    {BUSINESS_CONFIG.address.neighborhood.value}, {BUSINESS_CONFIG.address.city},{' '}
+                    {BUSINESS_CONFIG.address.country}
                   </span>
-                </div>
-
-                <div className="station-locator-card__visual">
-                  <img
-                    src="/assets/photos/facade-architectural.webp"
-                    alt="Façade du Café du Rail face à la Clinique La Conception"
-                    width={859}
-                    height={590}
-                    loading="lazy"
-                  />
-                  <div className="station-locator-card__pin">
-                    <MapPin size={18} aria-hidden="true" />
-                    <div>
-                      <strong>Le Café du Rail</strong>
-                      <span>Rue Yacine Boubou · Face Clinique La Conception</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="station-locator-card__links">
-                  <a
-                    href={maps.googleMaps}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--ghost-light btn--sm"
-                  >
-                    <ExternalLink size={15} aria-hidden="true" />
-                    <span>{t.contact.openGoogleMaps}</span>
-                  </a>
-                  <a
-                    href={maps.osm}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--ghost-light btn--sm"
-                  >
-                    <ExternalLink size={15} aria-hidden="true" />
-                    <span>{t.contact.openOsm}</span>
-                  </a>
-                </div>
-
-                <p className="station-locator-card__social">
-                  Instagram répertorié (à confirmer) :{' '}
-                  {BUSINESS_CONFIG.socials.instagramUrl.value ? (
-                    <a
-                      href={BUSINESS_CONFIG.socials.instagramUrl.value}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {BUSINESS_CONFIG.socials.instagramHandle.value}
-                    </a>
-                  ) : (
-                    <span>{BUSINESS_CONFIG.socials.instagramHandle.value}</span>
-                  )}
-                </p>
+                </dd>
               </div>
+
+              <div className="contact-list__item">
+                <dt>
+                  <Phone size={16} aria-hidden="true" />
+                  <span>{t.contact.phoneLabel}</span>
+                </dt>
+                <dd>
+                  <a href={`tel:${BUSINESS_CONFIG.contact.phoneE164.value}`} className="contact-link-strong">
+                    {BUSINESS_CONFIG.contact.phoneDisplay.value}
+                  </a>
+                  <small>{t.contact.unverifiedNote}</small>
+                </dd>
+              </div>
+
+              <div className="contact-list__item">
+                <dt>
+                  <Mail size={16} aria-hidden="true" />
+                  <span>{t.contact.emailLabel}</span>
+                </dt>
+                <dd>
+                  <a href={`mailto:${BUSINESS_CONFIG.contact.email.value}`}>
+                    {BUSINESS_CONFIG.contact.email.value}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="contact-list__item">
+                <dt>
+                  <Clock size={16} aria-hidden="true" />
+                  <span>{t.contact.hoursLabel}</span>
+                </dt>
+                <dd>
+                  <span className="contact-hours-pending">{t.contact.hoursPendingValue}</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="contact-actions">
+              <a href={`tel:${BUSINESS_CONFIG.contact.phoneE164.value}`} className="btn btn--signal">
+                <Phone size={17} aria-hidden="true" />
+                <span>{t.contact.callNow}</span>
+              </a>
+              <a
+                href={waQuick}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--petrol"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                <span>{t.contact.writeWhatsApp}</span>
+              </a>
+            </div>
+
+            <div className="terminus-map-links">
+              <a
+                href={maps.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--ghost-light btn--sm"
+              >
+                <ExternalLink size={15} aria-hidden="true" />
+                <span>{t.contact.openGoogleMaps}</span>
+              </a>
+              <a
+                href={maps.osm}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--ghost-light btn--sm"
+              >
+                <ExternalLink size={15} aria-hidden="true" />
+                <span>{t.contact.openOsm}</span>
+              </a>
+            </div>
+
+            <p className="station-locator-card__social">
+              Instagram répertorié (à confirmer) :{' '}
+              {BUSINESS_CONFIG.socials.instagramUrl.value ? (
+                <a
+                  href={BUSINESS_CONFIG.socials.instagramUrl.value}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {BUSINESS_CONFIG.socials.instagramHandle.value}
+                </a>
+              ) : (
+                <span>{BUSINESS_CONFIG.socials.instagramHandle.value}</span>
+              )}
+            </p>
+          </div>
+
+          {/* Scène Terminus 3D ouverte : la locomotive s'immobilise devant l'auvent Le Café du Rail */}
+          <div className="terminus-stage-window">
+            <div className="terminus-stage-window__caption">
+              <span className="mono-tag">TERMINUS 100 % · VOIE D’ARRIVÉE</span>
+              <strong>Le Café du Rail — Thiès, Escale Sud</strong>
+              <span>La locomotive s’arrête au heurtoir devant le quai d’accueil.</span>
             </div>
           </div>
         </div>
@@ -183,6 +170,9 @@ export function ContactAndFooter({ onReplayIntro }: ContactAndFooterProps) {
           </div>
 
           <div className="site-footer__links">
+            <a href="#accueil" className="footer-link-btn">
+              <span>Repartir au départ</span>
+            </a>
             <button type="button" className="footer-link-btn" onClick={onReplayIntro}>
               <RotateCcw size={14} aria-hidden="true" />
               <span>{t.footer.replayIntro}</span>

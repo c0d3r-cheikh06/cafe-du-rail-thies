@@ -1,15 +1,18 @@
 import { BookOpen, Clock3 } from 'lucide-react';
 import { CAFE_DU_RAIL_STORY_SLOT, THIES_RAILWAY_MILESTONES } from '../data/history';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useI18n } from '../i18n';
 import { PlatformBadge } from './RailArtifacts';
 
 export function HistoireSection() {
   const { t } = useI18n();
+  const { ref, revealed } = useScrollReveal(0.1);
 
   return (
-    <section id="histoire" className="section section--night histoire-section">
-      <div className="container">
-        <div className="histoire-header">
+    <section id="histoire" className="histoire-section">
+      {/* Acte supérieur : manifeste et archive historique Fortier */}
+      <div className="histoire-top-band">
+        <div className="container histoire-header">
           <div className="histoire-header__text">
             <PlatformBadge label={t.histoire.platformTag} tone="dark" />
             <h2 className="section-title section-title--light">{t.histoire.title}</h2>
@@ -19,7 +22,7 @@ export function HistoireSection() {
           <figure className="archive-card">
             <img
               src="/assets/history/thies-gare-aof-fortier.webp"
-              alt="Carte postale ancienne de la gare de Thiès — Collection Générale Fortier"
+              alt="Carte postale ancienne de la gare ferroviaire de Thiès par François-Edmond Fortier"
               width={960}
               height={613}
               loading="lazy"
@@ -32,22 +35,26 @@ export function HistoireSection() {
             </figcaption>
           </figure>
         </div>
+      </div>
 
-        {/* Fenêtre dégagée laissant observer le passage latéral de la locomotive 3D */}
-        <div className="histoire-scenic-window">
-          <div className="histoire-scenic-window__caption">
-            <span className="mono-tag">TRAVELLING SUR VOIE MÉTRIQUE · 1 000 MM</span>
-            <p>{t.histoire.trainPanelCaption}</p>
-          </div>
+      {/* Baie panoramique centrale ouverte sur le travelling latéral du train devant KM 70 */}
+      <div className="histoire-scenic-window">
+        <div className="histoire-scenic-window__caption">
+          <span className="mono-tag">TRAVELLING SUR VOIE MÉTRIQUE · KM 70</span>
+          <p>{t.histoire.trainPanelCaption}</p>
         </div>
+      </div>
 
-        <div className="histoire-grid">
+      {/* Frise documentaire vérifiée & dossier fondateurs */}
+      <div className="histoire-bottom-band">
+        <div
+          ref={ref}
+          className={`container histoire-grid reveal-block ${revealed ? 'is-revealed' : ''}`}
+        >
           <ol className="railway-timeline" aria-label="Chronologie ferroviaire vérifiée de Thiès">
             {THIES_RAILWAY_MILESTONES.map((step) => (
               <li key={step.year} className="railway-timeline__item">
-                <div className="railway-timeline__marker" aria-hidden="true">
-                  <span className="railway-timeline__pin" />
-                </div>
+                <div className="railway-timeline__marker" aria-hidden="true" />
                 <div className="railway-timeline__content">
                   <div className="railway-timeline__meta">
                     <span className="railway-timeline__year">{step.year}</span>

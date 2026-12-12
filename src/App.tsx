@@ -8,12 +8,12 @@ import { HeroSection } from './components/HeroSection';
 import { HistoireSection } from './components/HistoireSection';
 import { IntroCurtain } from './components/IntroCurtain';
 import { Navbar } from './components/Navbar';
-import { JourneyTracker } from './components/RailArtifacts';
+import { JourneyHUD } from './components/RailArtifacts';
 import { RailwayStage } from './components/RailwayStage';
 import { ReservationSection } from './components/ReservationSection';
 import { useI18n } from './i18n';
 
-const INTRO_STORAGE_KEY = 'cafe_du_rail_intro_seen_v1';
+const INTRO_STORAGE_KEY = 'cafe_du_rail_intro_seen_v2';
 
 function prefersReducedMotionQuery(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -69,7 +69,6 @@ export default function App() {
       'carte',
       'boutique',
       'galerie',
-      'experience',
       'reservation',
       'contact',
     ];
@@ -81,7 +80,7 @@ export default function App() {
       setScrollProgress(Math.min(1, Math.max(0, y / docHeight)));
       setScrolledHeader(y > 48);
 
-      const probeY = window.innerHeight * 0.36;
+      const probeY = window.innerHeight * 0.4;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
         if (!el) continue;
@@ -103,28 +102,36 @@ export default function App() {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+
+    // Observer les changements tardifs de hauteur du document (images, fontes, onglets)
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => onScroll())
+        : null;
+    if (ro && document.body) {
+      ro.observe(document.body);
+    }
+
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      ro?.disconnect();
     };
   }, []);
 
   const journeyStops = useMemo(
     () => [
-      { id: 'accueil', code: 'Q01', label: t.nav.accueil },
-      { id: 'escale', code: 'Q02', label: t.nav.escale },
-      { id: 'histoire', code: 'Q03', label: t.nav.histoire },
-      { id: 'carte', code: 'Q04', label: t.nav.carte },
-      { id: 'boutique', code: 'Q05', label: t.nav.boutique },
-      { id: 'galerie', code: 'Q06', label: t.nav.galerie },
-      { id: 'reservation', code: 'Q08', label: t.nav.reservation },
-      { id: 'contact', code: 'FIN', label: t.nav.contact },
+      { id: 'accueil', code: '01', label: t.nav.accueil },
+      { id: 'escale', code: '02', label: t.nav.escale },
+      { id: 'histoire', code: '03', label: t.nav.histoire },
+      { id: 'carte', code: '04', label: t.nav.carte },
+      { id: 'boutique', code: '05', label: t.nav.boutique },
+      { id: 'galerie', code: '06', label: t.nav.galerie },
+      { id: 'reservation', code: '08', label: t.nav.reservation },
+      { id: 'contact', code: 'FIN', label: 'Terminus' },
     ],
     [t]
   );
-
-  // Mettre le rendu 3D en veille dès que la gastronomie et les formulaires prennent 100% de l'écran
-  const trainActive = activeSection === 'accueil' || activeSection === 'escale' || activeSection === 'histoire' || scrollProgress < 0.56;
 
   return (
     <div className="app-shell">
@@ -132,14 +139,9 @@ export default function App() {
         Aller au contenu principal
       </a>
 
-      <RailwayStage
-        scrollProgress={scrollProgress}
-        active={trainActive}
-        reducedMotion={reducedMotion}
-      />
+      <RailwayStage scrollProgress={scrollProgress} reducedMotion={reducedMotion} />
 
       <Navbar scrolled={scrolledHeader} />
-      <JourneyTracker activeSection={activeSection} items={journeyStops} />
 
       <main id="contenu-principal" className="main-flow">
         <HeroSection />
@@ -151,7 +153,9 @@ export default function App() {
         <ContactAndFooter onReplayIntro={replayIntro} />
       </main>
 
-      {/* Barre d'accès rapide mobile (Section 10.1 & 13) */}
+      <JourneyHUD activeSection={activeSection} progress={scrollProgress} stops={journeyStops} />
+
+      {/* Barre d'accès rapide mobile */}
       <div className={`mobile-quick-bar ${scrolledHeader ? 'is-visible' : ''}`}>
         <a href="#carte" className="mobile-quick-bar__btn mobile-quick-bar__btn--menu">
           <Utensils size={16} aria-hidden="true" />

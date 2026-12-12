@@ -11,24 +11,19 @@
 - **Onglets de la Carte** : indicateur actif « patin de rail » glissant horizontalement avec transition CSS fluide.
 - **Champs du Billet de Réservation** : soulignement dynamique cuivre/turquoise au focus clavier (`:focus-visible` toujours nettement visible).
 
-### Niveau 2 — Transitions d'interface & éditoriales (`350ms – 650ms`)
-- **Révélation de titres** : masquage `clip-path` vertical ascendant par ligne (évocation d'un panneau mécanique de gare qui se dévoile).
-- **Photographies & cadres architecturaux** : léger décalage parallaxe maîtrisé (`±18px` max sur desktop, désactivé sur mobile si coûteux) + révélation douce sans flou excessif.
-- **Ouverture de la Lightbox Galerie** : agrandissement centré fluide avec assombrissement progressif et support `Escape` / flèches clavier.
+### Niveau 2 — Transitions d'interface & éditoriales (`350ms – 1100ms`)
+- **Tracé ferroviaire au défilement (`RailDivider` + `useScrollReveal`)** : dessin vectoriel progressif des rails (`stroke-dashoffset` SVG) et apparition verticale douce des feuillets éditoriaux via `IntersectionObserver`.
+- **Photographies & cadres architecturaux** : léger agrandissement contrôlé au survol (`scale(1.04)`) dans la galerie sans décalage de mise en page.
+- **Ouverture de la Lightbox Galerie** : affichage centré haute contraste avec support `Escape` et flèches clavier gauche/droite.
 
-### Niveau 3 — Scènes narratives & ouverture cinématographique
-1. **Séquence d'ouverture (« L'Arrivée en Gare » — durée totale ~2,8s, ignorable à tout instant)** :
-   - `0.0s` : Ambiance crépuscule pétrole (`#13292D`), faisceau de phare horizontal discret traversant la scène.
-   - `0.3s` : Apparition centrée du **médaillon logo officiel Café du Rail** avec respiration lumineuse sur l'anneau.
-   - `0.9s` : Dévoilement du double filet ferroviaire et de l'accroche : *« Thiès · Une escale, mille saveurs. »*
-   - `1.9s` : Transition rideau vers l'accueil immersif où la locomotive 3D poursuit déjà son approche sur les rails.
-   - **Garde-fous stricts** :
-     - Bouton **« Accéder directement au site »** visible immédiatement dès `t = 0s` et atteignable au clavier.
-     - Mémorisation via `sessionStorage` / `localStorage` (`cafe_du_rail_intro_seen`) avec possibilité de rejouer l'ouverture depuis le pied de page.
-     - Désactivation automatique de la séquence longue si `prefers-reduced-motion: reduce` est actif.
-2. **Synchronisation Scroll ↔ Locomotive 3D** :
-   - Lissage inertiel (`lerp` amorti indépendant du framerate via `deltaTime`) entre la position de défilement réelle et la progression `t ∈ [0, 1]` le long de la spline 3D.
-   - Aucune téléportation : la locomotive garde une vitesse cohérente avec la rotation exacte de ses roues (`angle += distance / wheelRadius`).
+### Niveau 3 — Scènes narratives, rails SVG & voyage 3D continu (`0 % → 100 %`)
+1. **Séquence d'ouverture (`IntroCurtain`)** :
+   - Faisceau lumineux glissant, **double courbe ferroviaire SVG dessinée dynamiquement**, révélation centrée du médaillon Café du Rail et du titre **Fraunces** *« Bienvenue au Café du Rail »*.
+   - **Garde-fous stricts** : bouton **« Accéder directement au site »** accessible dès `t = 0s`, mémorisation dans `localStorage` (`cafe_du_rail_intro_seen_v2`), possibilité de rejouer depuis le pied de page (`Relancer l'ouverture`), et contournement automatique si `prefers-reduced-motion: reduce`.
+2. **Synchronisation continue Scroll ↔ Locomotive ↔ Caméra (`RailwayController`)** :
+   - Lissage inertiel continu indépendant du rafraîchissement (`exp(-7.5 * dt)`, `dt` borné à `0.18s`) évitant tout saut après changement rapide de position ou de taille de document (`ResizeObserver`).
+   - **Freinage quadratique au Terminus (`mapScrollToTrackU`)** : progression linéaire de `u = 0.16` jusqu'à l'approche `0.85`, puis décélération douce `(1 - (1 - t)^2.4)` jusqu'à l'arrêt complet (`terminusU = 0.895`) devant le heurtoir, accompagnée d'une mise en veille douce des phares et d'un ralentissement des ventilateurs de toiture.
+   - **Continuité mobile par décalage optique (`setViewOffset`)** : lissage *smoothstep* du centre optique vertical sur `< 980 px` permettant à la locomotive de passer du tiers inférieur en Hero (`-0.27`) aux fenêtres scéniques supérieures des sections suivantes (`+0.08`..`+0.25`) sans incliner l'horizon ni quitter l'écran.
 
 ---
 

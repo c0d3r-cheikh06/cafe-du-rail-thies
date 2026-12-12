@@ -18,45 +18,44 @@ Pourquoi une **modélisation procédurale modulaire optimisée en TypeScript + T
 2. **Contrôle mécanique total** : chaque essieu, boudin de roue, bielles/sabots de frein, bogie pivotant et faisceau de phare est adressable individuellement en temps réel (rotation des 8 roues strictement proportionnelle à la distance parcourue sur la courbe de Bézier, orientation tangente de la caisse).
 3. **Matériaux PBR calibrés sur la marque** : caisse patinée **bleu pétrole Café du Rail** (`#244952`), liseré de sécurité **citron signal** (`#DAD916`) et bande **turquoise** (`#198AA1`), châssis acier sombre (`#1C2022`), passerelles caillebotis acier brossé, rambardes tubulaires laiton/acier, vitres teintées réfléchissantes (`MeshPhysicalMaterial` ou `Standard` optimisé).
 
-### Détail des 14 composants de la locomotive
-1. **Châssis principal & longerons** : poutre centrale acier épaisse, tabliers latéraux antidérapants, chasse-pierres avant/arrière inclinés, tampons et attelage central métrique avec manille.
-2. **Deux bogies Bo'Bo' articulés** : châssis de bogie moulé, ressorts hélicoïdaux de suspension primaire, boîtes d'essieux proéminentes, timonerie de frein.
-3. **Huit roues ferroviaires profilées (`4 essieux`)** : table de roulement conique + boudin intérieur réaliste en acier usiné métallique, **rotatives en synchronisation exacte** (`Δθ = Δs / r`).
-4. **Caisse moteur avant & arrière (type *road switcher*)** : tôles à chanfreins supérieurs, portes de visite en relief, trappes de toiture et grille de ventilateur de refroidissement circulaire avec pales.
-5. **Grilles de ventilation latérales** : séries de persiennes/lamelles métalliques en relief (pas une simple boîte plate).
-6. **Cabine de conduite surélevée** : pare-brise frontal double avec montants, visière pare-soleil métallique, fenêtres latérales vitrées, pupitre intérieur suggéré visible par transparence, avertisseur sonore (trompe bi-ton) en toiture.
-7. **Échappement & lanterneau de toiture** : cheminée d'échappement profilée et coffre résistances de freinage.
-8. **Rambardes et mains courantes** : tubes continus ceinturant les passerelles avant/arrière et montants verticaux jusqu'à la cabine, avec touches haute visibilité citron/jaune aux extrémités d'emmarchement.
-9. **Marchepieds d'accès** : 4 escaliers métalliques ajourés aux angles du tablier.
-10. **Phares & feux de signalisation** : projecteur frontal central en toiture/nez + deux fanaux bas à optiques vitrées et halo volumétrique subtil (atténué pour ne jamais éblouir le texte).
-11. **Équipements sous châssis** : réservoir à carburant central cylindrique/rectangulaire, coffres à batteries et réservoirs d'air comprimé cylindriques.
-12. **Plaque d'identification latérale** : cartouche en laiton/pétrole sur flanc de cabine.
+### Détail des sous-ensembles modélisés (V2 haute précision — `src/railway/locomotive.ts` & `textures.ts`)
+1. **Châssis principal & longerons** : poutre centrale acier épaisse, tabliers latéraux antidérapants texturés (`catwalkBump`), chasse-pierres avant/arrière inclinés en V, tampons et attelage central métrique avec flexibles de frein pendantes rouges et noires.
+2. **Deux bogies Bo'Bo' articulés (`sculpted sideframes`)** : longerons arqués sculptés, ressorts hélicoïdaux de suspension primaire, amortisseurs hydrauliques turquoise/chrome, boîtes d'essieux, sabots de frein et sablières.
+3. **Huit roues ferroviaires profilées (`4 essieux`)** : profil tourné par `LatheGeometry` (table de roulement conique + boudin intérieur usiné reposant sur `railTopY = 0.30`), **rotatives en synchronisation exacte** (`Δθ = Δs / r`).
+4. **Caisse moteur à épaules courbes (`createCurvedHoodGeo`)** : longs et courts capots extrudés avec chanfreins arrondis (abandon des blocs plats V1), 6 paires de portes de maintenance encadrées au-dessus du liseré citron (zéro *Z-fighting*) avec charnières et poignées chromées.
+5. **Grilles de ventilation latérales & ventilateurs de toiture** : persiennes inclinées en 3D et **2 ventilateurs de toiture rotatifs** (`coolingFans[]`) dont la vitesse s'ajuste à la marche et ralentit au Terminus.
+6. **Cabine de conduite vitrée & détaillée** : vitrages physiques semi-transparents (`matGlass`) avec montants, essuie-glaces, toit arqué et pupitre de conduite intérieur éclairé visible par transparence, ainsi que trompes de toit bi-ton et plaques frontales **`BB 1104`**.
+7. **Texturation PBR procédurale différenciée (`textures.ts`)** : cartes `hullBump` + `hullRoughness` (distinction nette entre tôle peinte pétrole `#244952`, acier nu brossé, verre et caoutchouc mat).
+8. **Rambardes et marchepieds** : tubes continus ceinturant les passerelles avec touches haute visibilité citron `#DAD916` et escaliers métalliques aux angles.
+9. **Phares & feux de signalisation** : projecteurs doubles en nez + fanaux bas à optiques vitrées et cône volumétrique subtil s'atténuant à l'arrivée en gare.
+10. **Plaques latérales `LE CAFÉ DU RAIL`** : cartouches laiton/pétrole montés sur les flancs de cabine.
 
 ---
 
-## 2. La voie ferrée métrique (1 000 mm) & environnement
+## 2. La voie ferrée métrique (1 000 mm), paysage & Terminus 3D (`src/railway/track.ts`)
 
-La locomotive ne flotte jamais dans le vide ni sur deux traits plats :
-- **Lit de ballast trapézoïdal** : profil de gravier texturé procéduralement (bruit minéral chaud/gris-terre de Thiès), assurant l'ancrage visuel au sol.
-- **Traverses en bois/béton patinées** (`InstancedMesh` pour un seul *draw call* GPU !) : espacées régulièrement le long de la courbe 3D, orientées perpendiculairement à la tangente de la voie.
-- **Selles & attaches métalliques** : fixations sombres reliant chaque rail aux traverses (`InstancedMesh`).
-- **Deux rails profilés en acier** : extrudés continûment le long de la même `CatmullRomCurve3` que la trajectoire du train, avec face supérieure brillante reflétant la lumière rasante.
-- **Signalétique de gare & borne de quai** : un poteau de signal ferroviaire stylisé et une borne « THIÈS · ESCALE » ponctuent le passage sans encombrer l'écran.
-- **Ombres de contact** : plan d'ombre douce sous le châssis + ombres portées directionnelles activées sur desktop.
+- **Lit de ballast trapézoïdal & ciel crépusculaire sahélien** : gravier de latérite texturé procéduralement et dôme atmosphérique `ShaderMaterial`.
+- **320 traverses bois patinées & 640 selles/attaches (`InstancedMesh`)** : légère variation organique de teinte et d'angle le long d'une spline `CatmullRomCurve3` de `170+` unités.
+- **Double file de rails en I & poteaux télégraphiques** : champignon acier brillant + patin sombre, caténaire télégraphique, lanternes chaudes et silhouettes d'acacias sahéliens à couronnes étagées.
+- **Borne kilométrique `THIÈS · ATELIERS & GARE · KM 70`** à `u = 0.45`.
+- **Terminus architectural 3D `LE CAFÉ DU RAIL` (`terminusU = 0.895`)** : quai surélevé côté `-X` muni d'une bordure tactile jaune, poteaux bleu pétrole, claustra de bois à `15` lames en clin d'œil à la façade réelle, lanternes suspendues, grande enseigne rétroéclairée `LE CAFÉ DU RAIL · TERMINUS · RUE YACINE BOUBOU · THIÈS` et **heurtoir rouge/jaune** en fin de voie devant lequel la locomotive vient s'immobiliser.
 
 ---
 
-## 3. Chorégraphie caméra & synchronisation avec le défilement (`Scroll -> Spline`)
+## 3. Chorégraphie caméra continue & synchronisation (`0 % → 100 %`)
 
-La scène WebGL fixe occupe un calque d'arrière-plan/scène contrôlé (`z-index` maîtrisé) dont la composition libère **explicitement les zones de lecture et d'action** :
+La scène WebGL reste **permanente, visible et synchronisée de l'Accueil jusqu'au Terminus** grâce aux couloirs ouverts alternés sur desktop (`>= 980 px`) et aux baies panoramiques / `setViewOffset` sur portrait & mobile (`< 980 px`) :
 
-| Progression de page (`p`) | Section | Angle & mouvement du train / caméra | Priorité visuelle |
+| Progression (`p`) | Acte / Station | Chorégraphie caméra 3D (Desktop / Mobile) | Rôle narratif |
 | :---: | :--- | :--- | :--- |
-| `0.00 – 0.16` | **Accueil Immersif** | **Approche trois-quarts avant** depuis le lointain sur voie courbe ; la locomotive s'avance vers le bord droit/bas en gardant toute la moitié gauche dégagée pour le titre, le logo et les CTA. | Logo, Accroche, Menu & Réserver |
-| `0.16 – 0.34` | **L'Escale** | **Glissement latéral bas & éloignement doux** : la caméra s'élève légèrement, la voie ferrée file en bordure basse/droite pendant que la façade et le concept store occupent l'espace. | Atmosphère du lieu & 4 pôles |
-| `0.34 – 0.56` | **L'Histoire (Thiès & Rail)** | **Travelling latéral cinématographique** : la locomotive passe plein profil devant la signalétique de quai et accompagne la chronologie `1885 → 1923 → 1947 → 2020s`. | Récit historique vérifié |
-| `0.56 – 0.84` | **La Carte, Boutique, Galerie** | **Effacement progressif hors champ / mise en pause GPU** : le train poursuit sa courbe vers l'horizon et la toile passe en veille légère (`opacity` réduite puis pause de rendu hors viewport actif) afin de laisser **100 % de la scène à la gastronomie**. | Lisibilité absolue des plats, prix & photos |
-| `0.84 – 1.00` | **Réservation & Contact** | **Arrêt apaisé en bout de quai** (ou discret rappel visuel en pied de page) sans jamais chevaucher le formulaire WhatsApp ni la carte. | Conversion & itinéraire |
+| **`0.00`** | **Accueil** | Contre-plongée 3/4 avant (`targetRightShift: +3.6` desktop ; `viewYOffset: -0.27` mobile sous les boutons). | Ouverture spectaculaire et immédiate. |
+| **`0.18`** | **L'Escale** | Voie ouverte droite (`targetRightShift: +4.5` ; `viewYOffset: +0.08` mobile). | Accompagne la façade réelle sans la masquer. |
+| **`0.35`** | **Histoire** | Grand travelling latéral plein profil devant `KM 70` (`distAhead: 2.2`). | Met en valeur bogies, portes et vitrage cabine. |
+| **`0.52`** | **La Carte** | Dégagement dans la voie gauche (`targetRightShift: -4.1`) face au feuillet culinaire droit (`64 %`). | Garde le train présent pendant la lecture du menu. |
+| **`0.66`** | **Boutique** | Travelling 3/4 arrière doré dans la voie droite (`distAhead: -11.5`, `targetRightShift: +3.8`). | Révèle l'arrière du capot et la lumière chaude du bois. |
+| **`0.78`** | **Galerie** | Plongée panoramique diagonale large (`distAhead: -9.8`). | Transition fluide sous la mosaïque photo. |
+| **`0.89`** | **Réservation** | Ralentissement en voie gauche (`targetRightShift: -3.9`) en approche de gare. | Accompagne la saisie du billet WhatsApp. |
+| **`1.00`** | **Terminus** | Freinage progressif et arrêt complet devant l'enseigne 3D `LE CAFÉ DU RAIL` et le heurtoir (`targetRightShift: +8.2`, `targetTanShift: 2.2`). | Conclusion visuelle mémorable du voyage. |
 
 ---
 

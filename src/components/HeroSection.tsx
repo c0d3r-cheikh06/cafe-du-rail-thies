@@ -9,11 +9,11 @@ export function HeroSection() {
 
   return (
     <section id="accueil" className="hero-section">
-      <div className="container hero-section__grid">
+      <div className="container hero-section__inner">
         <div className="hero-section__editorial">
           <PlatformBadge label={t.hero.platformTag} tone="dark" />
 
-          <div className="hero-section__identity-line">
+          <div className="hero-section__identity">
             <span className="hero-section__brand-kicker">{BUSINESS_CONFIG.brandName}</span>
             <a href="#contact" className="hero-section__location">
               <MapPin size={14} aria-hidden="true" />
@@ -21,7 +21,10 @@ export function HeroSection() {
             </a>
           </div>
 
-          <h1 className="hero-section__title">{t.hero.title}</h1>
+          <h1 className="hero-section__title">
+            Une escale, <em className="hero-section__title-italic">mille saveurs.</em>
+          </h1>
+
           <p className="hero-section__subtitle">{t.hero.subtitle}</p>
 
           <div className="hero-section__ctas">
@@ -43,23 +46,11 @@ export function HeroSection() {
               <span>{t.hero.tertiaryCta}</span>
             </a>
           </div>
+        </div>
 
-          <figure className="facade-showcase">
-            <div className="facade-showcase__media">
-              <img
-                src="/assets/photos/facade-architectural.webp"
-                alt="Façade réelle du Café du Rail à Thiès : enseigne en bois, mur bleu pétrole, concept store et plantes"
-                width={859}
-                height={590}
-                fetchPriority="high"
-              />
-              <span className="facade-showcase__stamp">THIÈS · FAÇADE RÉELLE</span>
-            </div>
-            <figcaption className="facade-showcase__caption">
-              <span>{t.hero.facadeCaption}</span>
-              <span className="facade-showcase__note">{t.hero.facadeRefNotice}</span>
-            </figcaption>
-          </figure>
+        {/* Fenêtre dégagée sur la locomotive 3D sur mobile & tablette portrait */}
+        <div className="hero-section__mobile-stage-spacer" aria-hidden="true">
+          <span className="mono-tag">LOCOMOTIVE ALSTHOM · VOIE MÉTRIQUE THIÈS</span>
         </div>
       </div>
 

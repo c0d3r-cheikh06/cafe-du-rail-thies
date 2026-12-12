@@ -37,13 +37,13 @@
 
 ## 2. Échelle typographique fluide (`clamp`)
 
-- `--font-display` : `'Cormorant Garamond', Georgia, serif`
-- `--font-sans` : `'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif`
-- `--font-mono` : `'JetBrains Mono', ui-monospace, monospace`
+- `--font-display` : `'Fraunces', Georgia, serif`
+- `--font-sans` : `'Manrope', 'Segoe UI', system-ui, sans-serif`
+- `--font-mono` : `'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace`
 
 | Rôle | Taille Desktop / Mobile | Interlignage | Poids |
 | :--- | :--- | :---: | :---: |
-| Hero Display (`h1`) | `clamp(2.5rem, 5.4vw, 4.75rem)` | `1.02` | `600` |
+| Hero Display (`h1`) | `clamp(2.85rem, 6vw, 5.15rem)` *(desktop)* / `clamp(2.35rem, 9.5vw, 3.3rem)` *(mobile)* | `1.0` | `600` |
 | Titre de section (`h2`) | `clamp(1.85rem, 3.4vw, 3.1rem)` | `1.08` | `600` |
 | Sous-titre éditorial (`h3`) | `clamp(1.3rem, 2vw, 1.75rem)` | `1.2` | `600` |
 | Chapeau éditorial | `clamp(1.06rem, 1.3vw, 1.25rem)` | `1.65` | `400` |
@@ -52,26 +52,27 @@
 
 ---
 
-## 3. Rythme, grilles et diversité des compositions
+## 3. Rythme, grilles et diversité des compositions (Architecture V2 *La Voie Continue*)
 
-Pour éviter l'effet « suite de cartes identiques », chaque section emploie une grammaire spatiale dédiée :
-1. **Accueil (Hero asymétrique 7/5)** : colonne gauche éditoriale (signature, accès direct Menu / Réservation / WhatsApp) + fenêtre panoramique droite intégrant la **façade réelle** et le **corridor 3D du train** en premier plan maîtrisé.
-2. **L'Escale (Mosaïque architecturale 4+8)** : colonne manifeste ancrée + diptyque bois/pétrole exposant les 4 pôles confirmés (*Restaurant, Café, Salon de thé, Concept Store*) avec des proportions différentes, sans 4 cartes symétriques génériques.
-3. **L'Histoire (Frise ferroviaire horizontale/verticale interactive)** : ligne de voie ferrée double continue reliée au scroll, jalons typographiques `1885 — 1907/1924 — 1923 — 1938 — 1947 — 2020s` accompagnés par la caméra 3D latérale du train et l'archive historique de la gare de Thiès.
-4. **La Carte (Feuillet de Wagon-Restaurant & Tableau de Quai)** : navigation tactile horizontale entre familles culinaires + vue double colonne éditoriale (pas de grille de cartes e-commerce) prête à recevoir les plats vérifiés et prix en FCFA, avec demande de suggestion du jour via WhatsApp.
-5. **Boutique Locale (Vitrine Atelier Bois)** : étagères éditoriales inspirées du bardage « concept store » en lames de bois horizontales, avec fiches d'information + bouton de demande directe (aucun panier simulé).
-6. **Galerie (Planche Contact Curatée)** : format asymétrique éditorial (grand format + détails architecturaux + lightbox clavier/tactile accessible).
-7. **Réservation (Billet d'Escale Poinçonné)** : véritable ticket à encoches latérales semi-circulaires, numéro de quai dynamique, formulaire ergonomique en 2 colonnes et aperçu en direct du message WhatsApp prérempli.
+Pour rompre définitivement avec l'empilement linéaire de cartes, chaque section s'organise autour de la trajectoire permanente du train :
+1. **Accueil (`0 %` — Hero cinématographique)** : composition asymétrique sur le fond 3D plein écran, titre monumental **Fraunces**, accès directs (*La Carte*, *Réserver*, *WhatsApp*) et dégagement bas dédié sur mobile (`< 980 px`) pour laisser la locomotive s'afficher sous les boutons sans chevauchement.
+2. **L'Escale (Couloir asymétrique `58 %` ivoire / `42 %` voie ouverte)** : feuillet éditorial gauche portant l'unique grande vue architecturale de la façade + index typographique numéroté (`01` à `04`), face à la voie ferrée ouverte à droite sur desktop (et fenêtre scénique dédiée sur mobile).
+3. **L'Histoire (Bandeau archive Fortier + Baie panoramique centrale + Frise double rail)** : bande nocturne supérieure, traversée plein profil de la locomotive devant `THIÈS · KM 70`, puis chronologie vérifiée `1885 → 2020s`.
+4. **La Carte (Voie ouverte gauche `36 %` / Grand feuillet gastronomique droite `64 %`)** : onglets horizontaux par voies (`VOIE A`..`VOIE F`) strictement contenus dans la grille (`minmax(0, 1fr)`), suggestions du moment auto-expirables et demande directe WhatsApp.
+5. **Boutique Locale (Atelier bois gauche `58 %` / Voie dorée droite `42 %`)** : fond bois sombre `#271C14–#3A291C`, vignette unique du bardage `concept store` et piliers artisanaux.
+6. **Galerie & Expérience (Planche sable `#EDE5D5` + Lightbox + Baie panoramique)** : cadrages distincts non répétés (enseigne claustra bois, ferronnerie & cactus, seuil ombragé), emplacements assumés pour le futur reportage culinaire et ruban expérientiel en 3 bandes.
+7. **Réservation (Voie d'approche gauche `36 %` / Billet d'Escale droite `64 %`)** : formulaire adaptatif avec prévisualisation en temps réel du message WhatsApp et rappel de confirmation manuelle.
+8. **Contact & Terminus (`100 %`)** : panneau gauche regroupant sceau officiel, coordonnées et itinéraires, face à la scène Terminus 3D ouverte à droite où la locomotive s'immobilise devant le quai et l'enseigne `LE CAFÉ DU RAIL`.
 
 ---
 
 ## 4. Artefacts graphiques ferroviaires originaux
 
-Tous les artefacts restent **subtils et vectoriels légers (CSS / inline SVG < 2 Ko)** :
-- **Filet double rail (`RailDivider`)** : deux lignes horizontales de `1px` séparées de `4px` ponctuées de fines traverses rythmées (rappel direct des rails du logo).
-- **Badge de quai (`PlatformStamp`)** : cartouche technique `QUAI 01 · L'ESCALE` en `JetBrains Mono` avec filet laiton `#B58652` et point lumineux citron `#DAD916`.
-- **Billet poinçonné (`TicketSurface`)** : découpes latérales CSS radial-gradient évoquant un billet de gare composté, utilisé exclusivement sur le bloc Réservation et l'invitation d'ouverture.
-- **Indicateur d'avancement du voyage (`JourneyRailTracker`)** : discret rail vertical fixe sur grand écran indiquant la station active (`01 Accueil` → `07 Contact`) et permettant un saut fluide vers chaque section.
+Tous les artefacts restent **subtils et vectoriels légers** :
+- **Filet double rail animé (`RailDivider`)** : SVG tracé au défilement (`stroke-dashoffset` déclenché par `useScrollReveal`) reliant les actes éditoriaux.
+- **Badge de quai (`PlatformBadge`)** : cartouche `IBM Plex Mono` avec point citron `#DAD916` et bordure gauche accentuée.
+- **Baie scénique mobile (`ScenicRailWindow`)** : fenêtre ouverte ménagée dans le flux mobile (`< 980 px`) et synchronisée avec `PerspectiveCamera.setViewOffset` pour que la locomotive reste visible d'un bout à l'autre sur smartphone.
+- **Bandeau télémétrique sous-en-tête (`JourneyHUD`)** : barre fixe fine placée immédiatement sous `.site-header` sur desktop (`>= 980 px`), affichant la jauge linéaire `0 % → 100 %`, la station courante et des raccourcis directs `01`..`FIN` sans jamais recouvrir le contenu bas de page.
 
 ---
 

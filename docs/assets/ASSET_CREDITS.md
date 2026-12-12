@@ -9,8 +9,22 @@
 | Fichier local | Source & provenance | Dimensions / Format | Statut & droits | Usage prévu | Point d'attention |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `references/logo-cafe-du-rail-reference.png` | Fourni par l'utilisateur (`2026-12-11`) | `225 × 225 px`, PNG RVB fond blanc | Référence officielle de l'établissement (droits réservés au Café du Rail) | Ouverture, en-tête médaillon, pied de page, favicon | Basse résolution (`225px`) : demander SVG/AI ou PNG HD transparent avant sortie publique. |
-| `references/facade-cafe-du-rail-original.jpg` | Fourni par l'utilisateur (`2026-12-11`), capture Google Maps (*« LE CAFÉ DU RAIL · il y a 3 ans »*) | `1023 × 739 px`, JPEG RVB | Référence fournie par le porteur de projet | Référence façade principale & cadrages architecturaux (enseigne, bardage concept store, fenêtres) | Contient des éléments d'interface Google Maps en bordure ; prévoir une photographie brute haute résolution prise sur place. |
+| `references/facade-cafe-du-rail-original.jpg` | Fourni par l'utilisateur (`2026-12-11`), capture Google Maps (*« LE CAFÉ DU RAIL · il y a 3 ans »*) | `1023 × 739 px`, JPEG RVB | Référence fournie par le porteur de projet | Source des cadrages éditoriaux distincts ci-dessous (`public/assets/photos/`) | Contient des éléments d'interface Google Maps en bordure ; prévoir une photographie brute haute résolution prise sur place. |
 | `references/facade-cafe-du-rail.png` | Conversion sans perte depuis la référence fournie | `1023 × 739 px`, PNG | Copie de travail locale | Analyse colorimétrique & sauvegarde référence | Identique à l'original ci-dessus. |
+
+---
+
+## 1.2 Dérivations locales optimisées (`public/assets/photos/` — règle stricte de non-répétition V2)
+
+Chaque section ne reçoit qu'un cadrage architectural dédié sans réutilisation d'une même photo :
+
+| Fichier WebP local | Poids | Extraction | Affectation unique sur le site |
+| :--- | :---: | :--- | :--- |
+| `public/assets/photos/facade-architectural.webp` | `105 064 o` | Recadrage sans UI Google Maps | **Section B — L'Escale** uniquement |
+| `public/assets/photos/facade-concept-store.webp` | `31 108 o` | Détail bardage bois `concept store` & store | **Section E — Boutique Locale** uniquement |
+| `public/assets/photos/facade-enseigne-bois.webp` | `23 608 o` | Détail claustra bois & enseigne turquoise | **Section F — Galerie** (carte large) |
+| `public/assets/photos/facade-ferronnerie-cactus.webp` | `25 924 o` | Détail mur pétrole, grilles & cactus en pot | **Section F — Galerie** (carte haute) |
+| `public/assets/photos/facade-terrasse-ombre.webp` | `27 692 o` | Détail parvis ombragé & plante (rognage net sans lettres coupées) | **Section F — Galerie** (carte carrée) |
 
 ---
 

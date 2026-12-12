@@ -19,13 +19,13 @@
 
 ---
 
-## 2. Limites techniques connues de la V1
+## 2. Limites techniques connues (V2)
 
 1. **Back-office administrable reporté à la phase suivante** :
-   - Décision validée pour la V1 : réservations transmises par message WhatsApp prérempli et contenus pilotés par fichiers structurés TypeScript (`src/data/`). Aucune interface d'administration ni base de données n'est déployée en V1.
+   - Décision validée : réservations transmises par message WhatsApp prérempli et contenus pilotés par fichiers structurés TypeScript (`src/data/`). Aucune interface d'administration ni base de données n'est déployée à ce stade.
 2. **Version anglaise (`en.ts`) prête mais désactivée** :
    - L'architecture i18n (`src/i18n/`) contient déjà `en.ts`, mais seul `'fr'` est exposé dans `ENABLED_LOCALES` en attendant relecture complète des traductions anglaises.
-3. **Avertissement de chunk `vendor-three` (`532 kB` brut / `138.8 kB` gzip)** :
-   - Vite signale un chunk > 500 kB avant gzip sur `three` : ce chunk est déjà isolé en chargement asynchrone (`import('../railway/RailwayController')`) afin de ne pas bloquer l'affichage initial de la page ni le menu.
+3. **Avertissement de chunk `vendor-three` (`536,31 kB` brut / `140,08 kB` gzip)** :
+   - Vite signale un chunk > 500 kB avant gzip sur `three` : ce chunk reste isolé en chargement asynchrone (`import('../railway/RailwayController')`) afin de ne pas bloquer l'affichage initial de la page ni la consultation de la carte.
 4. **Contraintes disque du poste de développement** :
-   - Disque `C:\` restreint (`~3,57 Go` libres après builds et captures temporaires) : les captures temporaires ont été conservées dans le dossier scratch hors dépôt Git pour ne pas alourdir `C:\Users\chkth\Documents\cafe`.
+   - Disque `C:\` restreint (`~3,28 Go` libres après renouvellement des polices V2 et builds) : les captures temporaires restent stockées dans le dossier scratch hors dépôt Git pour ne pas alourdir `C:\Users\chkth\Documents\cafe`.
